@@ -98,7 +98,7 @@ const layer=[
   N(40,i=>`<rect class="confetti" style="animation-delay:-${R(0,3.4).toFixed(1)}s" x="${R(180,1020)|0}" y="${R(0,60)|0}" width="12" height="18" rx="3" fill="${['#ffd23f','#2fa7a0','#e4283c','#fff','#8a5bd0'][i%5]}"/>`),
  el('Baobab',600,730,130,110,.8)+el('Luna',830,750,90,90,1.1)+el('Pépin',685,770,60,60,1.6),
  el('Baobab',350,700,230,220,.8)+el('Luna',1010,740,200,200,1.1)+el('Pépin',690,840,160,130,1.6)+
-  N(26,i=>`<circle class="drop" style="--dx:${R(-70,60)|0}px;animation-delay:-${(i*.06).toFixed(2)}s" cx="${890+R(-10,10)|0}" cy="${712+R(-12,8)|0}" r="${R(2.5,5.5).toFixed(1)}" fill="#e8f8ff"/>`)];
+  N(26,i=>`<circle class="drop" style="--dx:${R(-70,60)|0}px;animation-delay:-${(i*.06).toFixed(2)}s" cx="${940+R(-10,10)|0}" cy="${640+R(-12,8)|0}" r="${R(2.5,5.5).toFixed(1)}" fill="#e8f8ff"/>`)];
 slides.forEach((s,i)=>{const n=i+1;s.querySelector('.scene').innerHTML=`<video muted loop playsinline preload="${i?'none':'auto'}" poster="media/${n}.jpg" src="media/${n}.mp4" aria-hidden="true"></video><svg viewBox="0 0 1200 1060" preserveAspectRatio="xMidYMax slice">${layer[i]}<circle class="ring" r="60"/><circle class="ring b" r="60"/></svg>`});
 const films=slides.map(s=>s.querySelector('video')); films.forEach(v=>v.muted=true);
 
