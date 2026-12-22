@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Effy et les éléphants</title>
+<meta name="claude:search" content="Livre d'images animé pour enfants, en français, en six tableaux. Effy voit un éléphant naturalisé au musée avec ses grands-parents, puis aide trois éléphants de cirque à retrouver la liberté. On tourne les pages, on touche les éléphants et on ouvre les cadenas. Conte illustré, histoire du soir, album jeunesse interactif.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#17474c;color:#fff;font:17px/1.55 Andika,"Trebuchet MS",sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);overflow:hidden}
+#book{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#book::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(230px,1fr) auto;background:var(--c);color:var(--t);overflow-y:auto;overflow-x:hidden}
+.slide svg{display:block;width:100%;height:100%;min-height:0}
+.text{padding:18px max(5vw,18px) 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 40px;max-width:1240px;width:100%;margin:auto}
+h1,h2{font:800 clamp(30px,4vw,46px)/1.05 Grandstander,"Trebuchet MS",sans-serif;margin:0;text-wrap:balance}
+p{margin:0 0 .45em;max-width:66ch}
+nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 16px;background:#123a3e}
+button{font:700 16px Andika,"Trebuchet MS",sans-serif;cursor:pointer;border:0;min-height:44px;border-radius:22px}
+.go{background:#ffd23f;color:#2a2140;padding:0 20px}
+.go:disabled{opacity:.35;cursor:default}
+#dots{display:flex}
+#dots button{width:32px;background:none;padding:0;display:grid;place-items:center}
+#dots i{width:12px;height:12px;border-radius:50%;background:#6fa3a5;transition:.3s}
+#dots [aria-current] i{background:#ffd23f;transform:scale(1.6)}
+#again{margin-top:4px}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+svg :focus-visible{outline:4px dashed #fff}
+@media(max-width:760px){.text{grid-template-columns:minmax(0,1fr)}nav{gap:4px}.go{padding:0 14px}#dots button{width:26px}}
+/* animations */
+svg [class]{transform-box:fill-box}
+.el,.lock{cursor:pointer}
+.ear{transform-origin:85% 40%;animation:ear 2.6s ease-in-out infinite}
+.trunk{transform-origin:20% 10%;animation:sway 3.4s ease-in-out infinite}
+.up .trunk{transform-origin:10% 90%}
+.tail{transform-origin:100% 0;animation:tail 1.7s ease-in-out infinite}
+.breathe{transform-origin:50% 100%;animation:breathe 3s ease-in-out infinite}
+.walk .leg{transform-origin:50% 0;animation:leg 1.5s ease-in-out infinite}
+.walk .leg.b{animation-delay:-.75s}
+.still *{animation:none!important}
+.hop{animation:hop 1.1s ease-in-out infinite}
+.slow{animation-duration:3s}
+.wave{transform-origin:0 100%;animation:wave .9s ease-in-out infinite}
+.blink{animation:blink 2s ease-in-out infinite}
+.glint{transform-origin:center;animation:glint 3s ease-in-out infinite}
+.dust{animation:dust 9s linear infinite}
+.tear{animation:tear 3s ease-in infinite}
+.bob{transform-origin:50% 100%;animation:bob 5s ease-in-out infinite}
+.sea{animation:sea 7s linear infinite}
+.sea.r{animation-duration:11s;animation-direction:reverse}
+.puff{animation:puff 4s ease-out infinite;transform-origin:center}
+.fly{animation:fly 22s linear infinite}
+.flap{transform-origin:50% 100%;animation:flap .6s ease-in-out infinite}
+.herd{animation:herd 14s ease-out both}
+.drop{animation:drop 1.6s ease-in infinite}
+.sun{transform-origin:center;animation:breathe2 6s ease-in-out infinite}
+.jump{animation:hop .5s ease-in-out 4}
+.lock .shackle{transition:transform .35s;transform-origin:100% 100%}
+.lock .shake{transform-origin:50% 0;animation:tail 1.3s ease-in-out infinite}
+.lock,.chain{transition:transform .8s ease-in .35s,opacity .6s .6s}
+.free .shackle{transform:rotate(38deg)}
+.free .drops{transform:translateY(60px);opacity:0;pointer-events:none}
+.confetti{opacity:0}
+.party .confetti{animation:conf 3s linear infinite}
+.slide:not(.on) *{animation-play-state:paused!important}
+@keyframes ear{50%{transform:scaleX(.8) rotate(4deg)}}
+@keyframes sway{50%{transform:rotate(-6deg)}}
+@keyframes tail{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(11deg)}}
+@keyframes breathe{50%{transform:scaleY(1.018)}}
+@keyframes breathe2{50%{transform:scale(1.05)}}
+@keyframes leg{0%,100%{transform:rotate(11deg)}50%{transform:rotate(-11deg)}}
+@keyframes hop{50%{transform:translateY(-9px)}}
+@keyframes wave{50%{transform:rotate(-24deg)}}
+@keyframes blink{50%{opacity:.3}}
+@keyframes glint{0%,60%,100%{transform:scale(0)}80%{transform:scale(1) rotate(45deg)}}
+@keyframes dust{0%{transform:translate(0,0);opacity:0}20%,80%{opacity:.8}100%{transform:translate(40px,-150px);opacity:0}}
+@keyframes tear{0%,30%{transform:none;opacity:0}40%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+@keyframes bob{0%,100%{transform:rotate(-1.6deg)}50%{transform:translateY(-10px) rotate(1.6deg)}}
+@keyframes sea{to{transform:translateX(-200px)}}
+@keyframes puff{0%{transform:scale(.3);opacity:.9}100%{transform:translate(-130px,-110px) scale(1.7);opacity:0}}
+@keyframes fly{from{transform:translateX(-300px)}to{transform:translateX(1500px)}}
+@keyframes flap{50%{transform:scaleY(.3)}}
+@keyframes herd{from{transform:translateX(-300px)}}
+@keyframes drop{0%{transform:none;opacity:1}100%{transform:translate(var(--dx),70px);opacity:0}}
+@keyframes conf{0%{transform:translateY(-120px);opacity:1}100%{transform:translateY(760px) rotate(500deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.party .confetti{opacity:1}}
+</style></head><body>
+<main id="book" tabindex="0" aria-label="Livre animé en six pages">
+<section class="slide on" style="--c:#17474c;--t:#fff"><svg></svg><div class="text"><h1>Effy et les éléphants</h1><div>
+<p>Ce dimanche-là, Effy visite le musée avec Mamie et Papi. Au milieu de la grande salle, elle s'arrête net. Un éléphant ! Un vrai, grand comme une maison !</p>
+<p>«&nbsp;Bonjour, monsieur l'éléphant&nbsp;!&nbsp;» Mais l'éléphant ne bouge pas. Pas une oreille. Pas un cil.</p></div></div></section>
+<section class="slide" style="--c:#3b2a52;--t:#fff"><svg></svg><div class="text"><h2>Dans son œil de verre</h2><div>
+<p>«&nbsp;Il est naturalisé, explique Papi tout doucement. Il a vécu il y a longtemps. Quand il est mort, on a gardé sa peau pour se souvenir de lui.&nbsp;»</p>
+<p>Effy regarde dans son œil. Elle croit y voir une plaine dorée. «&nbsp;Les autres éléphants, murmure-t-elle, je veux qu'ils courent. Promis.&nbsp;»</p></div></div></section>
+<section class="slide" style="--c:#1b2450;--t:#fff"><svg></svg><div class="text"><h2>Un chagrin sous les étoiles</h2><div>
+<p>Le soir, sur le chemin du retour, un petit bruit triste : <em>pouuuh…</em> Derrière le cirque, trois éléphants ont une chaîne à la patte : le grand Baobab, la douce Luna et Pépin, le bébé.</p>
+<p>«&nbsp;Mamie, Papi, il faut les aider&nbsp;!&nbsp;» Mamie serre sa main. «&nbsp;Alors, on va le faire ensemble.&nbsp;»</p></div></div></section>
+<section class="slide" style="--c:#a8232f;--t:#fff"><svg></svg><div class="text"><h2>Clic, clac, libres&nbsp;!</h2><div>
+<p>Au matin, Effy va trouver le directeur du cirque. «&nbsp;Monsieur, si vous aviez une chaîne au pied, vous danseriez, vous&nbsp;?&nbsp;» Le directeur baisse les yeux. Puis il lui tend une petite clé dorée.</p>
+<p id="hint" aria-live="polite"><strong>À toi d'aider Effy : touche les trois cadenas&nbsp;!</strong></p></div></div></section>
+<section class="slide" style="--c:#0f5f7d;--t:#fff"><svg></svg><div class="text"><h2>Le grand voyage</h2><div>
+<p>Un gros bateau rouge les emmène, loin, très loin. Baobab salue les mouettes. Luna chante avec le vent. Pépin a un peu le mal de mer, alors Effy lui gratte l'oreille.</p>
+<p>«&nbsp;C'est encore loin&nbsp;?&nbsp;» demande Papi. «&nbsp;Chut, dit Effy, ils sentent déjà l'herbe chaude.&nbsp;»</p></div></div></section>
+<section class="slide" style="--c:#ffc53d;--t:#3a1d10"><svg></svg><div class="text"><h2>La plaine dorée</h2><div>
+<p>Plus de chaînes, plus de murs. Pépin court, s'éclabousse, tombe et recommence&nbsp;! Toute une famille d'éléphants vient à leur rencontre.</p>
+<p>Le dimanche suivant, Effy retourne au musée. «&nbsp;Ils sont libres&nbsp;», souffle-t-elle au vieil éléphant. Et dans son œil de verre, juste une seconde, quelque chose a brillé. <strong>Fin.</strong></p>
+<button class="go" id="again" style="background:#3a1d10;color:#fff">Relire l'histoire</button></div></div></section>
+</main>
+<nav aria-label="Pages"><button class="go" id="prev" disabled>Retour</button><div id="dots"></div><button class="go" id="next">Suite</button></nav>
+<script>{
+const $=i=>document.getElementById(i), book=$('book'), slides=[...document.querySelectorAll('.slide')];
+let seed=7; const R=(a,b)=>{seed=(seed*16807)%2147483647;return a+(b-a)*seed/2147483647};
+const N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const G=(x,y,s,h,c='')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${c}">${h}</g></g>`;
+
+// Éléphant de profil, tourné vers la droite, pattes posées sur y=0, environ 330 × 290
+const GREY=['#8f9bb3','#75819b','#a9b4c8'], ROSE=['#a893b5','#8b769a','#c0aecb'], BLUE=['#7fa9b8','#658d9c','#a0c4d0'];
+const elephant=({c=GREY,up=0,cls='',tear=0,tusk=1,eye='',label="Éléphant"}={})=>{
+ const leg=(x,f,k)=>`<g class="leg ${k}"><path d="M${x} -95h44v83q0 12-12 12h-20q-12 0-12-12z" fill="${f}"/><path d="M${x+22} -9q8-8 16 0v9h-16z" fill="#f3e6d3" opacity=".75"/></g>`;
+ const trunk=up?'M268-196C285-200 290-225 290-255 290-282 318-294 342-277L333-262C322-270 314-264 314-250 317-190 310-138 250-126Z'
+  :'M258-192C314-178 314-110 307-50 306-36 317-34 327-41L334-27C317-11 285-13 284-42 284-90 280-115 246-124Z';
+ return `<g class="el ${up?'up':''} ${cls}" role="img" aria-label="${label}"><g class="breathe">
+ <g class="tail"><path d="M36-150Q8-130 14-84" fill="none" stroke="${c[1]}" stroke-width="8" stroke-linecap="round"/><path d="M14-92l-9 26h18z" fill="#463c50"/></g>
+ ${leg(72,c[1],'b')}${leg(174,c[1],'')}${leg(34,c[0],'')}${leg(140,c[0],'b')}
+ <path d="M30-100C18-192 90-222 145-208 200-216 232-190 228-130 226-80 200-58 130-58 60-58 34-66 30-100Z" fill="${c[0]}"/>
+ <path d="M34-88C60-72 190-68 224-104 218-72 190-58 130-58 65-58 40-64 34-88Z" fill="${c[1]}"/>
+ <path d="M50-160C66-196 105-206 140-200" fill="none" stroke="${c[2]}" stroke-width="9" stroke-linecap="round"/>
+ <g class="trunk"><path d="${trunk}" fill="${c[0]}"/>${up?'':`<g stroke="${c[1]}" stroke-width="3" stroke-linecap="round"><path d="M292-110h14M290-90h15M288-70h16"/></g>`}</g>
+ <circle cx="236" cy="-164" r="51" fill="${c[0]}"/><path d="M205-198Q236-220 264-200" fill="none" stroke="${c[2]}" stroke-width="7" stroke-linecap="round"/>
+ ${tusk?'<path d="M256-130C266-102 288-92 310-100 294-106 284-116 278-134Z" fill="#fff3d9"/>':''}
+ <path d="M240-128q10 12 22 6" fill="none" stroke="${c[1]}" stroke-width="4" stroke-linecap="round"/>
+ ${eye||`<circle cx="260" cy="-172" r="7" fill="#2a2140"/><circle cx="262.500" cy="-175" r="2.500" fill="#fff"/>`}
+ <circle cx="250" cy="-146" r="9" fill="#f08c9b" opacity=".45"/>
+ ${tear?'<path class="tear" d="M262-160q9 13 0 17-9-4 0-17z" fill="#8fdcff"/>':''}
+ <g class="ear"><path d="M228-204C178-222 146-172 162-122 172-88 216-92 230-124 243-152 244-190 228-204Z" fill="${c[1]}"/><path d="M218-190C188-198 166-164 176-128 184-108 208-110 217-132 227-154 228-180 218-190Z" fill="#e7a5ac" opacity=".55"/></g>
+ </g></g>`};
+
+// Personnages de face, pieds sur y=0
+const arm=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round"/>`;
+const face=(y,r,sk)=>`<circle cy="${y}" r="${r}" fill="${sk}"/><circle cx="-10" cy="${y+1}" r="3.600" fill="#2a2140"/><circle cx="10" cy="${y+1}" r="3.600" fill="#2a2140"/><circle cx="-17" cy="${y+10}" r="5" fill="#f0727f" opacity=".5"/><circle cx="17" cy="${y+10}" r="5" fill="#f0727f" opacity=".5"/>`;
+const effy=({wave=0,cls='hop slow',key=0}={})=>`<g class="${cls}">
+ <circle cx="-25" cy="-137" r="15" fill="#5a2d1c"/><circle cx="25" cy="-137" r="15" fill="#5a2d1c"/><circle cy="-112" r="33" fill="#5a2d1c"/>
+ <path d="M-11-30v24M11-30v24" stroke="#f2b48d" stroke-width="10"/><path d="M-22 0q0-12 16-12v12zM22 0q0-12-16-12v12z" fill="#e4283c"/>
+ ${arm('M-17-68Q-34-54-32-38','#f2b48d')}${wave||key?`<g class="${wave?'wave':''}">${arm('M17-68Q38-78 42-104','#f2b48d')}${key?'<g transform="translate(44 -118)" fill="none" stroke="#ffd23f" stroke-width="6"><circle cy="-14" r="9"/><path d="M0-5v26M0 11h9M0 19h9"/></g>':''}</g>`:arm('M17-68Q34-54 32-38','#f2b48d')}
+ <path d="M-15-82h30l19 56q-34 12-68 0z" fill="#ffd23f"/><path d="M4-82h11l19 56q-10 4-20 5z" fill="#f0ae1f"/>
+ ${face(-106,29,'#f7c4a0')}<path d="M-30-108C-28-146 28-146 30-108 14-116 4-122-4-130-8-118-18-110-30-108Z" fill="#5a2d1c"/>
+ <path d="M-7-95q7 8 14 0" fill="none" stroke="#a83a3a" stroke-width="3" stroke-linecap="round"/></g>`;
+const mamie=()=>`<g class="breathe"><circle cy="-198" r="17" fill="#d9d5e6"/><path d="M-12-26v22M12-26v22" stroke="#e8b08c" stroke-width="11"/><path d="M-26 0q0-12 20-12v12zM26 0q0-12-20-12v12z" fill="#3a2a4c"/>
+ ${arm('M-25-112Q-46-84-34-62','#c2416b')}${arm('M25-112Q46-84 34-62','#c2416b')}
+ <path d="M-24-126h48l18 104q-42 12-84 0z" fill="#d95583"/><path d="M8-126h16l18 104q-12 5-26 6z" fill="#b93c69"/><path d="M-30-122Q0-84 30-122L20-134h-40z" fill="#f6dcc0"/>
+ <circle cy="-160" r="35" fill="#d9d5e6"/>${face(-154,30,'#f3bf9c')}<path d="M-31-156C-28-196 28-196 31-156 14-176-14-176-31-156Z" fill="#d9d5e6"/>
+ <g fill="none" stroke="#3a2a4c" stroke-width="2.500"><circle cx="-10" cy="-153" r="9"/><circle cx="10" cy="-153" r="9"/></g><path d="M-8-141q8 8 16 0" fill="none" stroke="#a83a3a" stroke-width="3" stroke-linecap="round"/></g>`;
+const papi=(hat='#386b8f',coat='#3f8f7a',dk='#2f7261',mous='#fff')=>`<g class="breathe"><path d="M-13-66v60M13-66v60" stroke="#45405e" stroke-width="21"/><path d="M-32 0q0-13 24-13v13zM32 0q0-13-24-13v13z" fill="#2a2140"/>
+ ${arm('M-29-134Q-50-100-38-72',dk)}${arm('M29-134Q50-100 38-72',dk)}
+ <path d="M-24-150h48q10 4 10 20l4 74h-76l4-74q0-16 10-20z" fill="${coat}"/><path d="M14-150h10q10 4 10 20l4 74h-18z" fill="${dk}"/><path d="M-10-150l10 16 10-16z" fill="#fff"/>
+ ${face(-180,31,'#eeb591')}<path d="M0-172C-8-180-24-174-26-162-14-158-4-162 0-168 4-162 14-158 26-162 24-174 8-180 0-172Z" fill="${mous}"/>
+ <path d="M-33-190C-30-222 26-226 32-192L44-186Q20-190-33-190Z" fill="${hat}"/></g>`;
+
+const svg=(i,label,h)=>{const s=slides[i].querySelector('svg');s.outerHTML=`<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" role="group" aria-label="${label}">${h}</svg>`};
+const grad=(id,a,b)=>`<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect x="-900" y="-1500" width="3000" height="2300" fill="${a}"/><rect x="-900" width="3000" height="700" fill="url(#${id})"/>`;
+const stars=n=>N(n,i=>`<circle class="${i%3?'':'blink'}" style="animation-delay:-${R(0,2).toFixed(1)}s" cx="${R(0,1200)|0}" cy="${R(-60,360)|0}" r="${R(1.5,4).toFixed(1)}" fill="#fff6c9"/>`);
+const birds=(y,c)=>`<g class="fly">${[[0,0],[60,26],[-50,34]].map(([a,b])=>`<path class="flap" d="M${a} ${y+b}q12-18 24 0 12-18 24 0-12-8-24 4-12-12-24-4z" fill="${c}"/>`).join('')}</g>`;
+const tent=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-230 0V-130H230V0z" fill="#e23d48"/>${N(4,i=>`<path d="M${-184+i*105} 0v-130h52v130z" fill="#fff0d8"/>`)}
+ <path d="M0-330Q-90-190-260-130H260Q90-190 0-330Z" fill="#e23d48"/><path d="M0-330Q-40-190-140-130H-50Q-10-200 0-330ZM0-330Q10-200 50-130H140Q40-190 0-330Z" fill="#fff0d8"/>
+ ${N(10,i=>`<path d="M${-260+i*52}-131q26 40 52 0z" fill="${i%2?'#ffd23f':'#b92534'}"/>`)}<path d="M-45 0Q-40-90 0-118 40-90 45 0Z" fill="#4a1530"/><path d="M0-330v-46" stroke="#fff0d8" stroke-width="6"/><path class="hop" d="M2-376l52 16-52 16z" fill="#ffd23f"/></g>`;
+
+// 1. Le musée
+svg(0,"Effy, Mamie et Papi devant un éléphant naturalisé dans la grande salle du musée",grad('m1','#1c5a60','#2f8083')+
+ N(5,i=>{const x=-20+i*260;return `<path d="M${x} 470V190a90 90 0 0 1 180 0V470z" fill="#174a50"/><path d="M${x+14} 456V192a76 76 0 0 1 152 0V456z" fill="#ffe7a0"/><path d="M${x+90} 116v340M${x+14} 230h152M${x+14} 340h152" stroke="#174a50" stroke-width="8"/>`})+
+ `<rect x="-20" y="470" width="1240" height="60" fill="#123d42"/><rect x="-20" y="530" width="1240" height="180" fill="#d98a3d"/>`+
+ N(9,i=>`<path d="M${600+(i-4)*110} 530L${600+(i-4)*230} 700" stroke="#b86c28" stroke-width="4"/>`)+
+ `<path d="M620-800L160 700H620L860-800Z" fill="#fff3b8" opacity=".17"/><ellipse cx="600" cy="604" rx="340" ry="30" fill="#8b4a1b" opacity=".5"/><path d="M290 520h620l26 74H264z" fill="#6d3020"/><path d="M290 520h620l6 16H284z" fill="#96492f"/><rect x="612" y="549" width="160" height="32" rx="4" fill="#ffd23f"/><text x="692" y="571" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="19" fill="#4a2015">Éléphant</text>`+
+ G(325,522,1.62,elephant({cls:'still',c:['#8b8f9c','#6f7382','#a7abb6'],label:"Éléphant naturalisé, immobile"}))+
+ `<path class="glint" d="M752 222l5 16 16 5-16 5-5 16-5-16-16-5 16-5z" fill="#fff"/>`+
+ [250,480,720,950].map(x=>`<path d="M${x} 672v-88" stroke="#ffd23f" stroke-width="9"/><circle cx="${x}" cy="580" r="10" fill="#ffd23f"/>`).join('')+`<path d="M250 594Q365 650 480 594 600 650 720 594 835 650 950 594" fill="none" stroke="#d0263a" stroke-width="11"/>`+
+ G(355,690,1.05,mamie())+G(850,692,1.08,papi())+G(530,694,1.15,effy({wave:1}))+
+ N(16,()=>`<circle class="dust" style="animation-delay:-${R(0,9).toFixed(1)}s" cx="${R(300,560)|0}" cy="${R(200,600)|0}" r="${R(2,4).toFixed(1)}" fill="#fff6c9"/>`));
+
+// 2. L'œil de verre
+svg(1,"Effy regarde de tout près l'œil de verre de l'éléphant, où apparaît une plaine dorée",grad('m2','#2b1d42','#5b3c74')+
+ `<path d="M1300 40C1040-60 780-40 640 60 520 140 470 260 480 400 486 500 450 600 400 760H1300Z" fill="#8f93a5"/><path d="M1300 100C1130 80 1010 200 990 380 975 540 1050 700 1300 720Z" fill="#6f7387"/><path d="M640 60C520 140 470 260 480 400" fill="none" stroke="#b9bdcb" stroke-width="16" stroke-linecap="round"/>
+ <g fill="none" stroke="#6f7387" stroke-width="7" stroke-linecap="round"><path d="M560 500q60 30 120 14M540 550q70 34 160 14M530 604q90 34 180 12M590 170q90-70 210-50M620 190q80-50 170-36M840 440q50-30 60-80"/></g>
+ <ellipse cx="705" cy="318" rx="142" ry="124" fill="#6f7387"/><circle cx="705" cy="318" r="104" fill="#2a1a33"/>
+ <clipPath id="eye"><circle cx="705" cy="318" r="92"/></clipPath><g clip-path="url(#eye)"><rect x="600" y="210" width="220" height="220" fill="#ff9d3c"/><circle class="sun" cx="740" cy="300" r="34" fill="#fff0a6"/><path d="M600 340q60-22 110-6t120-8v110H600z" fill="#d9761f"/><path d="M600 366q100-14 220 0v80H600z" fill="#a84f16"/>
+ <path d="M640 366v-46" stroke="#5a2413" stroke-width="6"/><ellipse cx="640" cy="316" rx="32" ry="10" fill="#5a2413"/>${G(664,376,.26,elephant({c:['#5a2413','#471a0d','#5a2413'],cls:'walk'}))}${G(744,376,.15,elephant({c:['#5a2413','#471a0d','#5a2413'],cls:'walk',tusk:0}))}</g>
+ <path d="M640 262q20-28 52-32" stroke="#fff" stroke-width="11" stroke-linecap="round" fill="none" opacity=".85"/><path class="glint" d="M782 226l7 22 22 7-22 7-7 22-7-22-22-7 22-7z" fill="#fff"/>
+ <path d="M572 262Q640 172 800 214" stroke="#53566a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M598 226l-22-26M640 200l-14-32M690 188l-4-34" stroke="#53566a" stroke-width="8" stroke-linecap="round"/>`+
+ `<ellipse cx="400" cy="704" rx="150" ry="16" fill="#1c1230" opacity=".6"/>`+G(400,700,2.15,effy({wave:1,cls:''}))+
+ N(14,()=>`<circle class="dust" style="animation-delay:-${R(0,9).toFixed(1)}s" cx="${R(250,900)|0}" cy="${R(250,700)|0}" r="${R(2,5).toFixed(1)}" fill="#ffd98a"/>`));
+
+// 3. La nuit au cirque
+const chain=(x,y,x2,y2)=>`<path d="M${x} ${y}Q${(x+x2)/2} ${y+26} ${x2} ${y2}" fill="none" stroke="#e8e6f2" stroke-width="7" stroke-dasharray="11 6" stroke-linecap="round"/>`;
+svg(2,"La nuit, derrière le chapiteau, trois éléphants enchaînés pleurent. Effy et ses grands-parents les regardent",grad('m3','#10173c','#4a4b8c')+stars(60)+
+ `<circle cx="800" cy="120" r="62" fill="#fff3c4"/><circle cx="826" cy="106" r="54" fill="#1f2650"/><path d="M-20 470Q200 380 460 450T1220 420V700H-20Z" fill="#2c3268"/>`+tent(560,530,1.05)+
+ `<path d="M-20 520Q300 480 620 520T1220 505V710H-20Z" fill="#1c5148"/><path d="M-20 600Q400 560 1220 600V710H-20Z" fill="#143f3a"/>
+ <path d="M0 130Q300 260 560 140 820 260 1200 120" fill="none" stroke="#10173c" stroke-width="4"/>`+N(15,i=>{const t=i/14,x=t*1200;return `<circle class="blink" style="animation-delay:-${(i%4)/2}s" cx="${x}" cy="${136+Math.abs(Math.sin(t*Math.PI*2))*66}" r="9" fill="${['#ffd23f','#ff7a59','#8fe3c5'][i%3]}"/>`})+
+ `<ellipse cx="720" cy="652" rx="270" ry="16" fill="#0c2a28"/>`+G(500,640,.92,elephant({tear:1}))+G(745,655,.74,elephant({c:ROSE,tear:1,tusk:0}))+G(690,680,.42,elephant({c:BLUE,tear:1,tusk:0}))+
+ chain(560,634,640,664)+chain(790,650,665,664)+chain(716,676,665,668)+`<path d="M642 640h22v36h-22z" fill="#b98a55"/>`+
+ G(318,690,.86,papi())+G(392,694,.84,mamie())+G(462,696,.86,effy()));
+
+// 4. Les cadenas
+const lock=(x,y,s,name)=>`<g class="drops lock" role="button" tabindex="0" aria-label="Ouvrir le cadenas de ${name}"><g transform="translate(${x} ${y}) scale(${s})"><circle r="52" cy="6" fill="#fff" opacity=".22" class="blink"/><g class="shake"><path class="shackle" d="M-17 0v-16a17 17 0 0 1 34 0V0" fill="none" stroke="#f2f0fa" stroke-width="9"/><rect x="-28" y="-4" width="56" height="46" rx="9" fill="#ffd23f"/><path d="M12-4h7q9 0 9 9v28q0 9-9 9h-7z" fill="#e59f14"/><circle cy="14" r="7" fill="#4a2015"/><path d="M-3 16h6l3 16H-6z" fill="#4a2015"/></g></g></g>`;
+const held=(x,y,s,o,lx,ly,ls,name)=>`<g class="held">${G(x,y,s,elephant({...o,label:name}))}<g class="drops chain">${chain(lx-46,ly-18,lx+46,ly-18)}</g>${lock(lx,ly,ls,name)}</g>`;
+svg(3,"Effy tient une clé dorée devant les trois éléphants et le directeur du cirque",grad('m4','#ffb36b','#ffe3a8')+
+ `<circle class="sun" cx="330" cy="190" r="80" fill="#fff6cf"/>`+tent(690,500,1.35)+`<path d="M-20 490Q300 460 620 492T1220 480V710H-20Z" fill="#e9b45c"/><path d="M-20 580Q500 550 1220 585V710H-20Z" fill="#d2933c"/>
+ <ellipse cx="620" cy="596" rx="330" ry="18" fill="#a8692a" opacity=".5"/>`+
+ held(225,590,1.02,{},297,570,1,'Baobab')+held(510,592,.86,{c:ROSE,tusk:0},580,574,1,'Luna')+held(410,672,.5,{c:BLUE,tusk:0},462,660,.8,'Pépin')+
+ G(915,684,1.02,papi('#2a2140','#c5283a','#971c2c','#2a2140'))+`<path d="M889 487v-62h50v62z" fill="#2a2140"/><path d="M889 470h50v12h-50z" fill="#ffd23f"/>`+G(815,694,1.1,effy({key:1}))+
+ N(36,i=>`<rect class="confetti" style="animation-delay:-${R(0,3).toFixed(1)}s" x="${R(200,1000)|0}" y="${R(0,60)|0}" width="13" height="19" rx="3" fill="${['#ffd23f','#2fa7a0','#e4283c','#fff','#8a5bd0'][i%5]}"/>`));
+
+// 5. Le bateau
+const waves=(y,c,k)=>`<path class="sea ${k}" d="M-200 ${y}${'q50-34 100 0t100 0'.repeat(9)}V760H-200Z" fill="${c}"/>`;
+svg(4,"Les éléphants, Effy et ses grands-parents voyagent sur un bateau rouge",grad('m5','#ff8f7a','#ffe0a0')+
+ `<circle class="sun" cx="800" cy="330" r="120" fill="#fff3b5"/><g fill="#fff" opacity=".65"><path d="M120 180q10-40 60-34 30-44 78-10 50-6 50 44z"/><path d="M890 130q10-36 54-30 28-36 68-8 44-4 44 38z"/></g>`+birds(150,'#fff')+waves(520,'#5cc0c4','r')+
+ `<g class="bob">${N(4,i=>`<circle class="puff" style="animation-delay:-${i}s" cx="392" cy="262" r="30" fill="#fff"/>`)}<path d="M366 440V276h56v164z" fill="#2a2140"/><path d="M366 300h56v34h-56z" fill="#ffd23f"/><path d="M318 470V392h150v78z" fill="#fff6e4"/>${[348,393,438].map(x=>`<circle cx="${x}" cy="426" r="14" fill="#3fa0b8" stroke="#2a2140" stroke-width="4"/>`).join('')}
+ ${G(455,474,.86,elephant({up:1,label:'Baobab'}))}${G(686,474,.62,elephant({c:ROSE,up:1,tusk:0,label:'Luna'}))}${G(634,476,.36,elephant({c:BLUE,tusk:0,label:'Pépin'}))}
+ ${G(344,394,.5,papi())}${G(442,394,.5,mamie())}
+ <path d="M236 462H964Q930 640 850 650H350Q270 640 236 462Z" fill="#e23d48"/><path d="M254 540H944Q910 640 850 650H350Q280 640 254 540Z" fill="#a8232f"/><path d="M232 454h738l-5 24H238z" fill="#fff6e4"/><text x="600" y="524" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="800" font-size="38" fill="#fff6e4">La Trompette</text>
+ ${G(884,458,.72,effy({wave:1}))}</g>`+waves(600,'#2a93a8','')+waves(655,'#0f5f7d','r'));
+
+// 6. La savane
+const acacia=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8 0Q4-70-14-130M0-60Q20-100 46-134" fill="none" stroke="#6b2f16" stroke-width="16" stroke-linecap="round"/><path d="M-120-128Q-110-180-40-178 10-214 70-180 130-178 136-130 60-146 10-130-60-144-120-128Z" fill="${c}"/></g>`;
+svg(5,"Les éléphants libres courent dans la savane au soleil, Effy leur fait signe",grad('m6','#ff7d4d','#ffe08a')+
+ `<circle class="sun" cx="620" cy="300" r="165" fill="#fff0a8"/>`+birds(120,'#8c2f22')+`<path d="M-20 440Q160 340 380 420T820 400 1220 430V710H-20Z" fill="#f0a04a"/>`+acacia(330,450,.9,'#7a8f35')+acacia(980,460,1.2,'#5f7a2c')+
+ `<path d="M-20 470Q400 430 1220 480V710H-20Z" fill="#e58a2c"/><g class="herd">${[[430,.36],[520,.42],[640,.38],[745,.28]].map(([x,s])=>G(x,486,s,elephant({c:['#b5684a','#9a5238','#c67d5e'],cls:'walk'}))).join('')}</g>
+ <path d="M-20 560Q500 500 1220 565V710H-20Z" fill="#ffc53d"/><ellipse cx="650" cy="650" rx="235" ry="34" fill="#3fb2c4"/><ellipse cx="640" cy="644" rx="170" ry="18" fill="#7bd6dd"/>`+
+ G(300,628,.98,elephant({up:1,label:'Baobab'}))+`<g transform="translate(1150 0) scale(-1 1)">${G(230,626,.8,elephant({c:ROSE,up:1,tusk:0,label:'Luna'}))}</g>`+
+ G(590,660,.5,elephant({c:BLUE,up:1,tusk:0,label:'Pépin'}),'hop')+N(12,i=>`<circle class="drop" style="--dx:${R(-60,70)|0}px;animation-delay:-${(i*.13).toFixed(2)}s" cx="${762+R(-8,8)|0}" cy="${518+R(-14,8)|0}" r="6" fill="#d8f7ff"/>`)+
+ N(40,i=>{const x=i*31-10,y=R(690,702);return `<path d="M${x} ${y}q-4-26-12-34 14 8 16 34 2-30 14-40-6 18-6 40z" fill="#d98e1a"/>`})+G(390,696,.98,effy({wave:1,cls:'hop'})));
+
+// Écran étroit : toujours montrer les 780 unités centrales, avec plus de ciel au-dessus
+const frame=()=>slides.forEach(s=>{const v=s.querySelector('svg'),b=v.getBoundingClientRect();if(!b.height)return;const a=b.width/b.height,h=780/a;v.setAttribute('viewBox',a*700<780?`210 ${700-h} 780 ${h}`:'0 0 1200 700')});
+const fo=new ResizeObserver(frame);slides.forEach(s=>fo.observe(s.querySelector('svg')));
+
+// Son : petit barrissement
+let ac; const toot=(hi=1)=>{try{ac??=new AudioContext();ac.resume();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type='sawtooth';f.type='bandpass';f.frequency.value=900*hi;f.Q.value=1.2;
+ o.frequency.setValueAtTime(220*hi,t);o.frequency.exponentialRampToValueAtTime(520*hi,t+.18);o.frequency.linearRampToValueAtTime(470*hi,t+.45);o.frequency.exponentialRampToValueAtTime(250*hi,t+.75);
+ g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.22,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+.8);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.85)}catch{}};
+const jump=g=>{g.classList.remove('jump');g.getBoundingClientRect();g.classList.add('jump')};
+const hint=$('hint'), hint0=hint.innerHTML, held3=[...document.querySelectorAll('.held')];
+const open=l=>{const h=l.closest('.held');if(h.classList.contains('free'))return;h.classList.add('free');l.blur();l.setAttribute('tabindex','-1');l.setAttribute('aria-hidden','true');toot([.8,1.1,1.6][held3.indexOf(h)]);jump(h.querySelector('.el'));
+ const left=held3.filter(x=>!x.classList.contains('free')).length;
+ hint.innerHTML=left?`<strong>Clic ! Encore ${left} cadenas.</strong>`:'<strong>Bravo ! Baobab, Luna et Pépin sont libres !</strong>';if(!left)slides[3].classList.add('party')};
+book.addEventListener('click',e=>{const l=e.target.closest('.lock');if(l)return open(l);const el=e.target.closest('.el');if(el&&!el.classList.contains('still')){jump(el);toot(R(.8,1.6))}});
+book.addEventListener('keydown',e=>{const l=e.target.closest('.lock');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(l)}});
+
+// Navigation
+let cur=0; const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const go=i=>{i=Math.max(0,Math.min(5,i));book.scrollTo({left:i*book.clientWidth,behavior:calm.matches?'auto':'smooth'})};
+$('dots').innerHTML=slides.map((s,i)=>`<button aria-label="Page ${i+1} : ${s.querySelector('h1,h2').textContent}"><i></i></button>`).join('');
+const dots=[...$('dots').children];dots.forEach((d,i)=>d.onclick=()=>go(i));
+const show=i=>{cur=i;slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.inert=k!==i});dots.forEach((d,k)=>k===i?d.setAttribute('aria-current','page'):d.removeAttribute('aria-current'));$('prev').disabled=i===0;$('next').disabled=i===5};
+book.addEventListener('scroll',()=>{const i=Math.round(book.scrollLeft/book.clientWidth);if(i!==cur)show(i)},{passive:true});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('again').onclick=()=>{held3.forEach(h=>{h.classList.remove('free');const l=h.querySelector('.lock');l.setAttribute('tabindex','0');l.removeAttribute('aria-hidden')});slides[3].classList.remove('party');hint.innerHTML=hint0;go(0)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(cur+(e.key==='ArrowRight'?1:-1))}});
+let w=book.clientWidth;const ro=new ResizeObserver(()=>{if(book.clientWidth!==w){w=book.clientWidth;book.scrollTo({left:cur*w,behavior:'instant'})}});ro.observe(book);
+show(0);
+}</script></body></html>
